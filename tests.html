@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f18">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PhishDetector — Detection Tests</title>
+  <style>
+    body { max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0a0f18; color: #edf3fa; font: 15px/1.6 "Segoe UI", Arial, sans-serif; }
+    h1 { font-size: 25px; }
+    p { color: #a4afbd; }
+    #test-summary { margin: 22px 0 10px; font-weight: 700; }
+    #test-results { padding-left: 22px; }
+    #test-results li { margin: 7px 0; }
+    .pass { color: #5ddeaa; }
+    .fail { color: #ff6d7f; }
+  </style>
+  <script src="vendor/tldts.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="script.test.js" defer></script>
+</head>
+<body>
+  <h1>PhishDetector detection tests</h1>
+  <p>These browser-only test cases exercise the local URL analyzer, including a 50-pattern fictional-domain corpus and 50 harmless URL variants. They do not open or transmit any test URL.</p>
+  <p id="test-summary" aria-live="polite">Running tests…</p>
+  <ol id="test-results"></ol>
+
+  <form id="scan-form" hidden>
+    <input id="url-input">
+    <button id="scan-button" type="submit"><span>Scan URL</span></button>
+    <span id="input-error"></span>
+  </form>
+  <div id="result-panel" hidden></div>
+  <div id="history-list"></div>
+  <button id="download-report" type="button" disabled>Download report</button>
+  <button id="clear-history" type="button" disabled>Clear history</button>
+  <span id="report-status"></span>
+  <span id="checked-count">0</span>
+  <span id="high-risk-count">0</span>
+  <span id="suspicious-count">0</span>
+</body>
+</html>

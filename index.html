@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f18">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="PhishDetector locally analyzes URL structure and explainable phishing signals for unfamiliar websites.">
+  <title>PhishDetector — URL Security Scanner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/tldts.umd.min.js" defer></script>
+  <script src="vendor/jsQR.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="PhishDetector home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 26 7v7c0 6.7-4.1 11.6-10 15-5.9-3.4-10-8.3-10-15V7l10-4Z" stroke="currentColor" stroke-width="2"/><path d="m11.5 15.5 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Phish<span>Detector</span></strong><small>LOCAL URL ANALYSIS</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a class="nav-link" href="#scanner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M8 11h6M11 8v6"/></svg>
+          URL scanner
+        </a>
+        <a class="nav-link" href="#qr-check">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM20 14v2m-3 3h3v2"/></svg>
+          QR inspection
+        </a>
+        <a class="nav-link" href="#history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg>
+          Scan history
+        </a>
+        <a class="nav-link" href="#learn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20M8 7h8m-8 4h6"/></svg>
+          Learn about phishing
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+          </span>
+          <strong>Private by design</strong>
+          <p>Scans stay in browser memory. Nothing is uploaded; reports download only when you request one.</p>
+        </div>
+        <div class="sidebar-foot"><span class="status-dot"></span> EDUCATIONAL TOOL <span class="version">V3.1</span></div>
+      </div>
+    </aside>
+
+    <main id="overview" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Overview</strong></div>
+        <div class="topbar-right">
+          <span class="local-badge"><span class="status-dot"></span> LOCAL ANALYSIS</span>
+          <div class="avatar" aria-label="PhishDetector">PD</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY ENGINEERING · LOCAL TOOLING</div>
+              <h1>Inspect the link.<span> Verify the signal.</span></h1>
+              <p class="welcome-copy">Evidence-led URL triage using explainable, on-device checks—not a verdict on whether a site is safe.</p>
+          </div>
+          <div class="date-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <span id="today-date">Your browser session</span>
+          </div>
+        </section>
+
+        <section class="scanner-card" id="scanner" aria-labelledby="scanner-title">
+          <div class="scanner-heading">
+            <div class="section-icon scan-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 11h5.5"/></svg>
+            </div>
+            <div>
+              <h2 id="scanner-title">URL security scan</h2>
+              <p>Inspect domain structure, URL patterns, and combinations of warning signs—even on unfamiliar domains.</p>
+            </div>
+            <span class="private-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> PRIVATE &amp; LOCAL</span>
+          </div>
+          <form id="scan-form" novalidate>
+            <label for="url-input" class="input-label">WEBSITE ADDRESS</label>
+            <div class="url-input-wrap">
+              <svg class="input-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72"/><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72"/></svg>
+              <input id="url-input" name="url" type="text" inputmode="url" autocomplete="off" maxlength="4096" placeholder="Paste a URL to check, e.g. https://example.com" aria-describedby="input-help input-error" spellcheck="false">
+              <button class="scan-button" id="scan-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5.5c0 5.1-3.3 8.7-8 11-4.7-2.3-8-5.9-8-11V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Scan URL</span>
+              </button>
+            </div>
+            <div class="input-meta"><span id="input-help">We never open the link or send it to a server.</span><span id="input-error" class="input-error" role="alert"></span></div>
+          </form>
+
+          <div class="example-row">
+            <span>TRY AN EXAMPLE</span>
+            <button type="button" class="example-chip" data-example="https://www.wikipedia.org">wikipedia.org</button>
+            <button type="button" class="example-chip" data-example="https://identity-notice.example.net/account/login/verify?session_token=sample">account recovery pattern</button>
+            <button type="button" class="example-chip" data-example="http://paypal.security-check.example.com">brand impersonation pattern</button>
+          </div>
+          <div class="result-panel" id="result-panel" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="qr-card" id="qr-check" aria-labelledby="qr-title">
+          <div class="qr-copy">
+            <div class="section-icon qr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM20 14v2m-3 3h3v2"/></svg>
+            </div>
+            <div>
+              <div class="eyebrow small-eyebrow">QR LINK TRIAGE</div>
+              <h2 id="qr-title">Inspect a QR destination</h2>
+              <p>Decode a QR image locally, review its destination, then run it through the same URL checks. The code is never opened or uploaded.</p>
+            </div>
+          </div>
+          <div class="qr-controls">
+            <label class="qr-upload" for="qr-image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 13v6h14v-6"/></svg>
+              Choose QR image
+            </label>
+            <input id="qr-image" class="visually-hidden" type="file" accept="image/*" capture="environment" aria-describedby="qr-status">
+            <span class="qr-status" id="qr-status" role="status" aria-live="polite">Choose a clear QR image; it is decoded in your browser and never uploaded.</span>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Scanner summary">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">URLS CHECKED</span><span class="metric-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72"/><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72"/></svg></span></div>
+            <div class="metric-value" id="checked-count">0</div><div class="metric-foot">This browser session</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">HIGH-SIGNAL SCANS</span><span class="metric-icon red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span></div>
+            <div class="metric-value" id="high-risk-count">0</div><div class="metric-foot">High heuristic band this session</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">REVIEW-LEVEL SCANS</span><span class="metric-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span></div>
+            <div class="metric-value" id="suspicious-count">0</div><div class="metric-foot">Medium heuristic band this session</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">SCAN MODE</span><span class="metric-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span></div>
+            <div class="metric-value metric-word">On-device</div><div class="metric-foot"><span class="inline-dot"></span> No URL data leaves your browser</div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="content-card history-card" id="history">
+            <div class="card-heading">
+              <div><div class="eyebrow small-eyebrow">YOUR RECENT ACTIVITY</div><h2>Scan history</h2></div>
+              <div class="history-actions">
+                <button class="text-button" type="button" id="download-report" disabled>Download report</button>
+                <button class="text-button" type="button" id="clear-history" disabled>Clear history</button>
+              </div>
+            </div>
+            <div class="history-list" id="history-list">
+              <div class="empty-state" id="empty-history">
+                <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span>
+                <strong>No scans yet</strong>
+                <span>Your recent URL checks will appear here.</span>
+              </div>
+            </div>
+            <p class="history-note">The most recent 25 results stay in memory only. Reports are created only on request; embedded credentials, nested URL credentials, and secret-like path, query, or fragment values are redacted.</p>
+            <p class="report-status" id="report-status" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="content-card learn-card" id="learn">
+            <div class="learn-topline"><span class="learn-kicker"><span class="learn-dot"></span> STAY INFORMED</span><span class="learn-number">01 / 03</span></div>
+            <div class="learn-illustration" aria-hidden="true">
+              <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+              <span class="learn-shield"><svg viewBox="0 0 50 58" fill="none"><path d="M25 3 44 10v14c0 12.7-8 22-19 29C14 46 6 36.7 6 24V10l19-7Z" stroke="currentColor" stroke-width="2.5"/><path d="m17 27 5 5 11-12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="orbit-point point-one"></span><span class="orbit-point point-two"></span>
+            </div>
+            <div class="eyebrow small-eyebrow">PHISHING, EXPLAINED</div>
+            <h2>Pause before<br>you click.</h2>
+            <p>Phishing messages impersonate trusted people or brands to pressure you into sharing information or visiting a fake sign-in page.</p>
+            <a class="learn-link" href="#phishing-guide">Learn the warning signs <span aria-hidden="true">→</span></a>
+          </article>
+        </section>
+
+        <section class="guide-section" id="phishing-guide">
+          <div class="guide-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> BUILD YOUR DEFENSE</div><h2>Know what to look for.</h2></div>
+            <p>Phishing works by creating trust, urgency, or curiosity. A moment of checking can help you spot a suspicious link.</p>
+          </div>
+          <div class="guide-grid">
+            <article class="guide-card"><span class="guide-step">01</span><span class="guide-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 20H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span><h3>A message grabs attention</h3><p>An unexpected delivery alert, account warning, or prize can push you to act quickly.</p></article>
+            <article class="guide-card"><span class="guide-step">02</span><span class="guide-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72"/><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72"/></svg></span><h3>A link looks convincing</h3><p>A deceptive address may imitate a real organization or hide behind a shortened link.</p></article>
+            <article class="guide-card"><span class="guide-step">03</span><span class="guide-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h3>Pause and verify</h3><p>Don't enter a password from an unexpected link. Visit the organization using a trusted bookmark or typed address.</p></article>
+          </div>
+        </section>
+
+        <section class="disclaimer">
+          <span class="disclaimer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
+          <div><strong>A useful triage signal, not a safety verdict.</strong><p>PhishDetector combines Public Suffix List domain parsing with structural, lexical, and phishing-pattern checks; it does not depend on a known-bad URL list. Its weighted score is not a probability. It does not visit URLs, determine domain age, or query live threat-intelligence services. No detected indicators does not mean a site is safe. Verify through a trusted channel.</p></div>
+        </section>
+        <footer class="page-footer"><span>© 2026 PhishDetector <span class="footer-divider">·</span> Built for safer browsing</span><span><span class="status-dot"></span> ALL SCANS RUN LOCALLY</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
